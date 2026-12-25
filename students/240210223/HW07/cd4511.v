@@ -1,13 +1,10 @@
 `timescale 1ns/1ps
-module cd4511(D,C,B,A,a,b,c,d,e,f,g);
-	input D,C,B,A;
-	output a,b,c,d,e,f,g;
-	reg a,b,c,d,e,f,g;
+module cd4511(A,B,C,D,a,b,c,d,e,f,g);
+	input A,B,C,D;
+	output reg a,b,c,d,e,f,g;
 	reg [3:0] bcd;
-
-	always @(*)
-	begin
-		bcd={D,C,B,A};
+	always @(*) begin
+		bcd = {D,C,B,A};
 		case(bcd)
 			4'd0: {a,b,c,d,e,f,g}=7'b1111110;
 			4'd1: {a,b,c,d,e,f,g}=7'b0110000;
